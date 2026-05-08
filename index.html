@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #3a0000, #050000);
+  color: #ffd1dc;
+}
+
+/* LOGIN SCREEN */
+#loginScreen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #2a0000, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+#loginBox {
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #ff2e63;
+}
+
+#password {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  width: 200px;
+  text-align: center;
+}
+
+#loginBtn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff2e63;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* cinematic overlay */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.85));
+  pointer-events: none;
+}
+
+/* MAIN */
+#main {
+  text-align: center;
+  padding: 40px;
+  max-width: 650px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  display: none; /* hidden until password correct */
+}
+
+#dedication {
+  opacity: 0;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #ffb3c6;
+  text-shadow: 0 0 15px #ff2e63;
+  transform: translateY(10px);
+  transition: 3s ease;
+}
+
+#dedication.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#message {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.glow-line {
+  margin-top: 20px;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(10px);
+  transition: opacity 2.5s ease, filter 2.5s ease, transform 2.5s ease;
+  color: #ffd1dc;
+  text-shadow: 0 0 12px #ff2e63;
+}
+
+.glow-line.show {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0px);
+}
+
+#credits {
+  margin-top: 40px;
+  opacity: 0;
+  transition: 3s ease;
+  text-align: center;
+}
+
+#fadeBlack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  opacity: 0;
+  transition: 4s ease;
+  z-index: 999;
+}
+
+#finalHeart {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 60px;
+  opacity: 0;
+  transition: 2.5s ease;
+  z-index: 1000;
+  filter: drop-shadow(0 0 15px #ff2e63);
+}
+
+#whisper {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.7);
+  padding: 12px 20px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: 2s ease;
+  z-index: 1001;
+  color: #ffd1dc;
+}
+
+#replayBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff2e63;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0;
+  transition: 2s ease;
+  z-index: 2000;
+}
+
+.floating {
+  position: absolute;
+  animation: floatUp 9s linear forwards;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(110vh) scale(0.8); opacity:1;}
+  100% {transform: translateY(-10vh) scale(1.3); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div id="loginBox">
+    <h2>Enter Password ❤️</h2>
+    <input id="password" type="password" placeholder="••••••" />
+    <br/>
+    <button id="loginBtn" onclick="checkPassword()">Enter</button>
+    <p id="error" style="color:#ff7b9c;"></p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <div id="dedication">For my proud hardworking nurse ❤️</div>
+
+  <div id="message"></div>
+
+  <div id="nursing" class="glow-line"></div>
+
+  <div id="credits">
+    <p>—</p>
+    <p>for you</p>
+    <p>always quietly, always sincerely</p>
+    <p>—</p>
+    <p>some feelings don’t need noise… just honesty ❤️</p>
+  </div>
+
+</div>
+
+<div id="fadeBlack"></div>
+<div id="finalHeart">❤️</div>
+<div id="whisper"></div>
+
+<button id="replayBtn" onclick="replay()">watch again ❤️</button>
+
+<script>
+
+const PASSWORD = "hem";
+
+function checkPassword() {
+  const input = document.getElementById("password").value;
+  if (input === PASSWORD) {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    startExperience();
+  } else {
+    document.getElementById("error").innerText = "Wrong password… try again ❤️";
+  }
+}
+
+/* TEXT */
+const text = `
+I made this slowly… because some feelings shouldn’t be rushed.
+
+I never meant to overwhelm you.
+
+You were doing your best, and I see that now more clearly than ever.
+
+There’s a quiet space in my day where I miss you… not loudly, just softly.
+
+And in that silence, I still care about you.
+
+Not because I need something from you…
+but because you matter to me in a way I can’t explain ❤️
+
+I’m learning how to be better… for you, and for myself.
+`;
+
+const nursingLine = `
+She’s studying nursing… and I’m quietly proud of her.
+
+The long days, the stress, the effort she puts in… I see it, even if I don’t always say it.
+
+She’s stronger than she thinks ❤️
+`;
+
+function typeWriter(el, text, speed) {
+  let i = 0;
+  el.innerHTML = "";
+
+  function run() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(run, speed);
+    } else {
+      startEnding();
+    }
+  }
+  run();
+}
+
+function startHearts() {
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.classList.add("floating");
+    el.innerHTML = "❤️";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (18 + Math.random() * 25) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 9000);
+  }, 500);
+}
+
+function showNursingLine() {
+  const el = document.getElementById("nursing");
+  el.innerText = nursingLine;
+
+  setTimeout(() => {
+    el.classList.add("show");
+  }, 800);
+}
+
+function startEnding() {
+
+  document.getElementById("dedication").classList.add("show");
+  document.getElementById("credits").style.opacity = 1;
+  showNursingLine();
+
+  setTimeout(() => {
+    document.getElementById("fadeBlack").style.opacity = 1;
+  }, 6000);
+
+  setTimeout(() => {
+    const heart = document.getElementById("finalHeart");
+    heart.style.opacity = 1;
+    heart.style.transform = "translate(-50%, -50%) scale(1.6)";
+  }, 9000);
+
+  setTimeout(() => {
+    const whisper = document.getElementById("whisper");
+    whisper.innerText = "I'm sorry... from your handsome idiot ❤️";
+    whisper.style.opacity = 1;
+  }, 11500);
+
+  setTimeout(() => {
+    document.getElementById("replayBtn").style.opacity = 1;
+  }, 13500);
+}
+
+function replay() {
+  location.reload();
+}
+
+function startExperience() {
+  typeWriter(document.getElementById("message"), text, 40);
+  startHearts();
+}
+
+</script>
+
+</body>
+</html>
